@@ -86,7 +86,9 @@ describe('createMigrationRunner — happy path', () => {
   it('applies rewriters in order before the DDL', async () => {
     const seen: string[] = [];
     const sql = new MockExecutor((q: RecordedQuery) => {
-      if (q.text.startsWith('create table')) seen.push(q.text);
+      // The DDL is the only statement that isn't a bare BEGIN/COMMIT/ROLLBACK.
+      // (The rewriters uppercase it, so match case-insensitively.)
+      if (/create table/i.test(q.text)) seen.push(q.text);
       return [];
     });
     const files = [fileFor('20260601000001', 'a')];
@@ -101,6 +103,7 @@ describe('createMigrationRunner — happy path', () => {
       ],
       log: silent,
     }).run();
+    // Rewriters apply left-to-right before the DDL is issued.
     expect(seen[0]).toBe('CREATE TABLE a (id int); -- rewritten');
   });
 });
