@@ -1,0 +1,129 @@
+{
+  "name": "@overengineered-solutions/db-tooling",
+  "version": "0.1.0",
+  "description": "Shared migration tooling for the OES portfolio — driver-agnostic apply-runner + check-applied, the comment/string/dollar-quote-aware runnability rewriter, supabase-file-timestamp and drizzle-hash ledger strategies, the ##PARITY_RESULT## fence helpers, and a zero-dependency timestamp-collision gate. Collapses the C1.1 forks from primopicks, makeros, and oesolutions into one package.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./rewriters": {
+      "import": {
+        "types": "./dist/esm/rewriters/index.d.ts",
+        "default": "./dist/esm/rewriters/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/rewriters/index.d.ts",
+        "default": "./dist/cjs/rewriters/index.js"
+      }
+    },
+    "./ledger": {
+      "import": {
+        "types": "./dist/esm/ledger/index.d.ts",
+        "default": "./dist/esm/ledger/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/ledger/index.d.ts",
+        "default": "./dist/cjs/ledger/index.js"
+      }
+    },
+    "./collisions": {
+      "import": {
+        "types": "./dist/esm/collisions.d.ts",
+        "default": "./dist/esm/collisions.js"
+      },
+      "require": {
+        "types": "./dist/cjs/collisions.d.ts",
+        "default": "./dist/cjs/collisions.js"
+      }
+    },
+    "./adapters/pg": {
+      "import": {
+        "types": "./dist/esm/adapters/pg.d.ts",
+        "default": "./dist/esm/adapters/pg.js"
+      },
+      "require": {
+        "types": "./dist/cjs/adapters/pg.d.ts",
+        "default": "./dist/cjs/adapters/pg.js"
+      }
+    },
+    "./adapters/postgres-js": {
+      "import": {
+        "types": "./dist/esm/adapters/postgres-js.d.ts",
+        "default": "./dist/esm/adapters/postgres-js.js"
+      },
+      "require": {
+        "types": "./dist/cjs/adapters/postgres-js.d.ts",
+        "default": "./dist/cjs/adapters/postgres-js.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "pnpm run build:esm && pnpm run build:cjs && node scripts/post-build.mjs",
+    "build:esm": "tsc -p tsconfig.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo tsconfig.cjs.tsbuildinfo",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run clean && pnpm run build"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/overengineered-solutions/db-tooling.git"
+  },
+  "homepage": "https://github.com/overengineered-solutions/db-tooling#readme",
+  "bugs": {
+    "url": "https://github.com/overengineered-solutions/db-tooling/issues"
+  },
+  "keywords": [
+    "postgres",
+    "migrations",
+    "supabase",
+    "drizzle",
+    "ddl",
+    "oes"
+  ],
+  "dependencies": {},
+  "peerDependencies": {
+    "pg": "*",
+    "postgres": "*"
+  },
+  "peerDependenciesMeta": {
+    "pg": {
+      "optional": true
+    },
+    "postgres": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.0",
+    "pg": "^8.13.0",
+    "postgres": "^3.4.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
